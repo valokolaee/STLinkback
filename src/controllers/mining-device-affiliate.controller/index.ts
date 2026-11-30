@@ -151,10 +151,7 @@ export default {
         })
 
       }
-
-      // const allAffiliates = await serviceDeviceAffiliate.getAllBy(potAssignmentId)
-
-      // const total = allAffiliates?.data?.reduce((sum: number, item: IDeviceAffiliate) => sum + item.percent!, 0);
+      
 
       const total = await (await totalPercent(potAssignmentId)).total
       if (total >= 100 || (parseInt(percent || '0') + total) > 100) {

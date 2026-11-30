@@ -1,12 +1,9 @@
-//src/services/device-report.service.ts
-
-import totalPercent from '../controllers/mining-device-affiliate.controller/totalPercent';
 import { models } from '../db/db';
-import DeviceEarningPot, { IDeviceEarningPot } from '../db/models/device-earning-pot.model';
+import DeviceEarningPot from '../db/models/device-earning-pot.model';
 import DevicePotAssignment from '../db/models/device-pot-assignment';
 import MiningDevice, { IMiningDevice } from '../db/models/mining-device.model';
+import earningCalculatorUtils from '../utils/earning-calculator.utils';
 import serviceResponser from '../utils/serviceResponser.utils';
-import deviceService from './device.service';
 import onEarningRecordedService from './onEarningRecorded.service';
 
 class DeviceReportService {
@@ -25,10 +22,10 @@ class DeviceReportService {
     powerConsumption: number;
     hashRate: number;
     networkLatency?: number | null;
+    steCheck?: number;
   }) {
     const {
       imei,
-      amount,
       currency,
       ipAddress,
       timestamp = new Date(),
@@ -41,9 +38,17 @@ class DeviceReportService {
       powerConsumption,
       hashRate,
       networkLatency,
+      steCheck = 0,
     } = data;
 
     try {
+
+      const amount = earningCalculatorUtils.calculate(steCheck);
+
+
+
+
+
 
       const device = await MiningDevice.findOne({
         where: { imei, softDeleted: false },
@@ -68,12 +73,8 @@ class DeviceReportService {
         return serviceResponser({ ok: false, }, 'Device not found or inactive');
       }
 
-      const pot = (device as IMiningDevice).currentPot
-      // await DeviceEarningPot.findByPk(device.currentPotId, { include: [{ model: DevicePotAssignment, as: 'potAssignment' }], raw: true, });
+      const pot = (device as IMiningDevice)?.currentPot
 
-
-      // const affiliates = await totalPercent((pot as IDeviceEarningPot)!?.potAssignment!?.id!)
-      // console.log('affiliates', affiliates);
 
       if (!pot) {
         return serviceResponser({ ok: false, }, 'Associated pot not found');
