@@ -44,6 +44,7 @@ class DeviceReportService {
     try {
 
       const amount = earningCalculatorUtils.calculate(steCheck);
+      console.log(`Amount Decision: IMEI=${imei}, steCheck=${steCheck}, final amount=${amount}`);
 
 
 

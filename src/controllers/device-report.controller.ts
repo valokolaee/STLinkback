@@ -3,6 +3,7 @@ import { validate } from '../utils/validator.utils';
 import { deviceEarningReportSchema } from '../dtos/device.dto';
 import deviceReportService from '../services/device-report.service';
 import responserUtils from '../utils/responser.utils';
+import { log } from 'console';
 
 function getClientIP(req: Request): string {
   return (
@@ -14,7 +15,7 @@ function getClientIP(req: Request): string {
 
 export default class DeviceReportController {
   static async reportEarning(req: Request, res: Response) {
- 
+    log(req.body)
 
     const validated = validate(deviceEarningReportSchema, req.body, res);
     if (!validated.ok) return;
@@ -31,7 +32,7 @@ export default class DeviceReportController {
       if (!result.ok) {
         return responserUtils(res, 400, {
           success: false,
-          message: result.ok || 'Failed to record data',
+          message: result.message || 'Failed to record data',
         });
       }
 
