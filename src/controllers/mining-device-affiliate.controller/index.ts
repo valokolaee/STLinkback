@@ -135,7 +135,7 @@ export default {
       }
 
       const reqBody = req?.body;
-      const { affiliateId, potAssignmentId, percent } = reqBody || reqBody
+      const { affiliateId, potAssignmentId, percent } = reqBody || {}
 
       /* fetching all affiliates of the device  */
 
@@ -168,13 +168,10 @@ export default {
 
 
 
-
-      //check if user has  affiliate pot
-      var clientsPot = await serviceDeviceEarningPot.findOne({ userId: affiliateId, recType: "affiliate" })
-
-      if (!clientsPot.ok) {
-        clientsPot = await serviceDeviceEarningPot.create({ recType: 'affiliate', userId: affiliateId }, transaction)
-      }
+      
+       const clientsPot = await serviceDeviceEarningPot.findOrCreate({ recType: 'affiliate', userId: affiliateId }, transaction)
+  
+      console.log('item',clientsPot);
 
       if (clientsPot.ok) {
 

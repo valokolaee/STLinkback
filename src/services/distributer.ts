@@ -30,7 +30,7 @@ export default async (ownerPot: DeviceEarningPot, amount: number) => {
 
         const thisShare = amount * affiliatesPotShare! / 100
 
-        meLog(thisShare, affiliatesPot);
+        // meLog(thisShare, 'affiliatesPot');
 
 
         const newAvailableBalance = decimalPlus((affiliatesPot as DeviceEarningPot).availableBalance, thisShare);
@@ -44,16 +44,15 @@ export default async (ownerPot: DeviceEarningPot, amount: number) => {
             totalEarnings: newTotalEarnings,
             lastUpdated: new Date(),
         });
+        meLog(affiliatesPot?.id)
 
     }
 
-    // const newAvailableBalance = safeParseFloat(ownerPot.availableBalance) + safeParseFloat(amount);
-    // const newTotalEarnings = safeParseFloat(ownerPot.totalEarnings) + safeParseFloat(amount);
-
-
+ 
+    
     const ownerShare = amount - (amount * affiliatesPercent / 100)
-    console.log(ownerShare);
-    console.log('\n///////////');
+  
+    
 
     const newAvailableBalance = decimalPlus(ownerPot.availableBalance, ownerShare);
     const newTotalEarnings = decimalPlus(ownerPot.totalEarnings, ownerShare);

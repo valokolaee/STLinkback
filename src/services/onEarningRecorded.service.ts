@@ -3,6 +3,7 @@
 import DeviceEarningPot from '../db/models/device-earning-pot.model';
 import MiningDevice from '../db/models/mining-device.model';
 import MiningSession, { IMiningSession } from '../db/models/mining-session.model';
+import { decimalPlus } from '../utils/decimal.utils';
 import { safeParseFloat } from '../utils/math.utils';
 import deviceService from './device.service';
 import distributer from './distributer';
@@ -12,12 +13,13 @@ class OnEarningRecordedService {
 
     if (!pot) throw new Error('Wallet not found');
 
-    const newSessionEarnings = safeParseFloat(session.earnings) + safeParseFloat(amount);
+    // const newSessionEarnings = safeParseFloat(session.earnings) + safeParseFloat(amount);
+    const newSessionEarnings = decimalPlus(session?.earnings, amount);
 
 
     await session.update({
       sessionEnd: new Date(),
-      earnings: newSessionEarnings,
+      earnings: newSessionEarnings?.toString(),
     } as IMiningSession)
 
 

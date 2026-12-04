@@ -12,6 +12,7 @@ import transactionsRoutes from './transactions.routes';
 import userSessionRoutes from './user-session.routes';
 import userWalletRoutes from './user-wallet.routes';
 import userRoutes from './user.routes';
+import potRoutes from './pot.routes';
 import withdrawalRequestRoutes from './withdrawal-request.routes';
 
 
@@ -20,6 +21,7 @@ const client = express();
 client.use('/auth', authRoutes);
 client.use('/user-session', userSessionRoutes);
 client.use('/users', userRoutes);
+client.use('/pots', potRoutes);
 
  
 client.use('/mining-wallet', miningWalletRoutes);

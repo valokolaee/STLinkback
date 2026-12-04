@@ -2,12 +2,15 @@ import { log } from 'console';
 import { Model, ModelStatic, Order, Transaction, WhereOptions } from 'sequelize';
 import buildWhereClause from '../utils/buildWhereClause';
 import serviceResponser from '../utils/serviceResponser.utils';
-import DeviceEarningPot from '../db/models/device-earning-pot.model';
+import DeviceEarningPot, { IDeviceEarningPot } from '../db/models/device-earning-pot.model';
+import meLog from '../utils/meLog';
+import usersService from './users.service';
+import { UserService } from './user.service';
 
 const model: ModelStatic<Model> = DeviceEarningPot
 
 
-export default ( ) => {
+export default () => {
 
   return {
 
@@ -59,6 +62,8 @@ export default ( ) => {
     async getAllBy<T = any>(foreignKey: WhereOptions<T>, order?: Order, limit?: number,) {
 
       try {
+
+
         foreignKey = buildWhereClause<T>(foreignKey)
         console.log(foreignKey);
 
@@ -69,6 +74,10 @@ export default ( ) => {
 
 
         });
+
+
+
+
 
         return serviceResponser({ ok: true, data: items })
 
@@ -88,10 +97,10 @@ export default ( ) => {
         });
 
         if (!!!items) {
-          return serviceResponser({ ok: false, message:'No match found' })
+          return serviceResponser({ ok: false, message: 'No match found' })
 
         } else {
-          
+
           return serviceResponser({ ok: true, data: items })
         }
 
@@ -102,12 +111,41 @@ export default ( ) => {
       }
 
     },
-
-
-    async create(object: any, transaction?: Transaction) {
+    async findOrCreate(object: IDeviceEarningPot, transaction?: Transaction) {
 
       try {
-        const item = await model.create(object, { transaction });
+
+        const [pot, created] = await model.findOrCreate({
+          where: { ...object },
+          defaults: { ...object },
+          transaction,
+          nest: true,
+          raw: true,
+        });
+
+        meLog('created', created, pot)
+        
+        UserService.updateUser(object.userId!, { affiliatePotId: (pot as IDeviceEarningPot).id })
+
+
+
+        return serviceResponser({ ok: true, data: pot })
+
+      } catch (error) {
+        log(error)
+        return serviceResponser({ ok: false }, error)
+
+      }
+
+    },
+
+
+    async create(object: IDeviceEarningPot, transaction?: Transaction) {
+
+      try {
+        const item = await model.create({ object }, { transaction });
+
+
 
         return serviceResponser({ ok: true, data: item })
 

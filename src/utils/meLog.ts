@@ -1,5 +1,6 @@
 import { log } from "console"
 
-export default (message?: any, ...optionalParams: any[]): void => {
-    log(message,optionalParams)
+export default ( ...optionalParams: any): void => {
+  
+    log(  optionalParams)
 }

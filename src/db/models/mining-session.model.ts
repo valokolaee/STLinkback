@@ -8,7 +8,7 @@ export default class MiningSession extends Model {
   public sessionStart!: Date;
   public sessionEnd!: Date | null;
   public durationSeconds!: number;
-  public earnings!: number;
+  public earnings!: string;//it has to be string due high accuracy we need for decimals
   public status!: 'running' | 'completed' | 'interrupted' | 'failed';
   public avgHashRate!: number | null;
   public energyConsumed!: number | null;//TODO these 2 should be omitted 

@@ -119,5 +119,5 @@ export default class DeviceEarningPot extends Model {
 
 export interface IDeviceEarningPot extends Partial<DeviceEarningPot> {
   owner?: IUser;
-  potAssignment: IDevicePotAssignment;
+  potAssignment?: IDevicePotAssignment;
 }

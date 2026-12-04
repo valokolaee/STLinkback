@@ -15,7 +15,6 @@ function getClientIP(req: Request): string {
 
 export default class DeviceReportController {
   static async reportEarning(req: Request, res: Response) {
-    log(req.body)
 
     const validated = validate(deviceEarningReportSchema, req.body, res);
     if (!validated.ok) return;

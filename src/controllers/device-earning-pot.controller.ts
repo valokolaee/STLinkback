@@ -59,13 +59,15 @@ export default {
 
 
   async getOneByObject(req: Request, res: Response) {
+    // return responser(res, 200, { success: true, data: req.body })
+
     try {
 
-      const walletAddress = req.body.walletAddress
+      const userId = req.body.userId
       // console.log(id);
 
       // return return responser(res, 200, { data: { yes: 'thanks' } })
-      const items = await service.findOne<IDeviceEarningPot>({})
+      const items = await service.findOne<IDeviceEarningPot>({ userId })
 
       if (items.ok) {
 

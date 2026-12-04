@@ -5,7 +5,9 @@ import Client, { IClient } from './client.model';
 import DeviceEarningPot from './device-earning-pot.model';
 
 export default class User extends Model {
+
   public id!: number;
+  public affiliatePotId!: number;
   public username!: string;
   public email!: string;
   public passwordHash!: string;
@@ -33,6 +35,10 @@ export default class User extends Model {
           type: INTEGER,
           autoIncrement: true,
           primaryKey: true,
+        },
+        affiliatePotId: {
+          type: INTEGER,
+          field: 'affiliate_pot_id'
         },
         recType: {
           type: STRING(20),

@@ -95,6 +95,31 @@ export default {
 
     }
   },
+  async getOneByObject(req: Request, res: Response) {
+
+    // return responserUtils(res, 200, { success: true, data:' devices.data' })
+
+    try {
+      const id = parseInt(req?.params.id || '0')
+
+      const devices = await miningDeviceService.getOne(id);
+
+      if (devices.ok) {
+
+        return responserUtils(res, 200, { success: true, data: devices.data })
+
+      } else {
+
+        return responserUtils(res, 404, { success: false, })
+
+      }
+
+    } catch (error) {
+
+      return res.status(500).json({ success: false, });
+
+    }
+  },
 
 
   async getAllBy(req: Request, res: Response) {
@@ -167,7 +192,7 @@ export default {
       //   message: `createdDevice.message || 'we regret to inform fail'`,
       //   data: _pot
       // })
-      const createdPot: IServiceResult<IDeviceEarningPot> = await serviceDeviceEarningPot.create(_pot, transaction);
+      const createdPot: IServiceResult<IDeviceEarningPot> = await serviceDeviceEarningPot.findOrCreate(_pot, transaction);
 
       if (!createdPot.ok) { throw new Error(createdPot?.message); }
 
@@ -182,7 +207,7 @@ export default {
 
 
       const _devicePotAssignment: IDevicePotAssignment = { deviceId: createdDevice.data?.id, potId: createdPot.data?.id,creatorId:userId }
-      log('_devicePotAssignment', _devicePotAssignment)
+      // log('_devicePotAssignment', _devicePotAssignment)
       const _join: IServiceResult<DevicePotAssignment> = await serviceDeviceJoinPot.create(_devicePotAssignment, transaction)
 
       if (!_join.ok) { throw new Error("Device Pot Assignment Failed "); }

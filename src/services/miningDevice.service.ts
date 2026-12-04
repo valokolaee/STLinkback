@@ -62,9 +62,17 @@ export default () => {
                   where: {
                     softDeleted: false,
                   },
-
-
                 },
+                {
+                  model: User,
+                  as: 'owner',
+                  required: true,
+                  where: {
+                    softDeleted: false,
+                  },
+                },
+
+                
               ]
             },
           ],

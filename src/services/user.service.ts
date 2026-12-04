@@ -152,7 +152,8 @@ export class UserService {
     try {
 
       const result = await models.User.update(updateData, {
-        where: { id: userId }
+        where: { id: userId },
+        
       });
 
       return result[0] > 0;

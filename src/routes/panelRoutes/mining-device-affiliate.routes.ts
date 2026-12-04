@@ -1,19 +1,19 @@
 // src/routes/auth.routes.ts
 import { Router } from 'express';
-import deviceController from '../../controllers/mining-device-affiliate.controller';
+import deviceAffiliateController from '../../controllers/mining-device-affiliate.controller';
 import { authenticate } from '../../middleware/auth.middleware';
 
 const router = Router();
 
 
-router.get('/', authenticate, deviceController.getAll);
-router.get('/:id', authenticate, deviceController.getOne);
-router.post('/getAllBy', authenticate, deviceController.getAllBy);
+router.get('/', authenticate, deviceAffiliateController.getAll);
+router.get('/:id', authenticate, deviceAffiliateController.getOne);
+router.post('/getAllBy', authenticate, deviceAffiliateController.getAllBy);
 
 
-router.post('/', authenticate, deviceController.create);
-router.put('/', authenticate, deviceController.update);
-router.delete('/:id', authenticate, deviceController.delete);
+router.post('/', authenticate, deviceAffiliateController.create);
+router.put('/', authenticate, deviceAffiliateController.update);
+router.delete('/:id', authenticate, deviceAffiliateController.delete);
 
 // router.get('/', authenticate, deviceController.getOne);
 
